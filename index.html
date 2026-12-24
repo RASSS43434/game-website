@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Basketball Heads - Advanced Edition</title>
+  <meta name="description" content="A polished big-head basketball game inspired by Sports Heads / Head Basketball. Play 1v1 vs AI or local multiplayer with power-ups, springboards and more." />
+  <meta name="theme-color" content="#0d1b2a" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏀</text></svg>" />
+</head>
+<body>
+  <div id="app">
+    <!-- Main Menu -->
+    <div id="menu" class="screen active">
+      <div class="menu-content">
+        <h1>🏀 Basketball Heads</h1>
+        <p class="subtitle">Advanced Edition</p>
+        <p id="high-score" class="high-score">Best Score: 0</p>
+
+        <div class="menu-section">
+          <h2>Game Mode</h2>
+          <div class="btn-group">
+            <button class="btn primary" data-mode="ai">1 Player vs AI</button>
+            <button class="btn primary" data-mode="2p">2 Players (Local)</button>
+          </div>
+        </div>
+
+        <div class="menu-section">
+          <h2>AI Difficulty</h2>
+          <div class="btn-group" id="difficulty-group">
+            <button class="btn small" data-diff="easy">Easy</button>
+            <button class="btn small active" data-diff="medium">Medium</button>
+            <button class="btn small" data-diff="hard">Hard</button>
+          </div>
+        </div>
+
+        <div class="menu-section">
+          <h2>Match Length</h2>
+          <div class="btn-group" id="time-group">
+            <button class="btn small" data-time="60">1 min</button>
+            <button class="btn small active" data-time="90">1.5 min</button>
+            <button class="btn small" data-time="120">2 min</button>
+            <button class="btn small" data-time="0">First to 7</button>
+          </div>
+        </div>
+
+        <div class="controls-preview">
+          <div>
+            <strong>Player 1 (Blue)</strong><br>
+            A / D – Move<br>
+            W – Jump<br>
+            Space – Kick / Dunk
+          </div>
+          <div>
+            <strong>Player 2 (Red)</strong><br>
+            ← / → – Move<br>
+            ↑ – Jump<br>
+            Enter or / – Kick / Dunk
+          </div>
+        </div>
+
+        <p class="hint">Tip: Land on the orange springboards for super jumps! Collect power-ups mid-air.</p>
+        <button id="fullscreen-btn" class="btn small" style="margin-top:12px">⛶ Fullscreen</button>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <div id="hud">
+        <div class="score" id="score-p1">0</div>
+        <div class="timer" id="timer">1:30</div>
+        <div class="score" id="score-p2">0</div>
+      </div>
+      <canvas id="game" width="960" height="540"></canvas>
+      <div id="powerup-info"></div>
+      <button id="pause-btn" class="btn small">Pause</button>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="overlay-box">
+        <h2>Paused</h2>
+        <button class="btn primary" id="resume-btn">Resume</button>
+        <button class="btn" id="restart-btn">Restart</button>
+        <button class="btn" id="menu-btn">Main Menu</button>
+      </div>
+    </div>
+
+    <!-- Winner Overlay -->
+    <div id="winner-overlay" class="overlay hidden">
+      <div class="overlay-box">
+        <h2 id="winner-text">Player 1 Wins!</h2>
+        <p id="final-score">0 - 0</p>
+        <button class="btn primary" id="play-again-btn">Play Again</button>
+        <button class="btn" id="back-menu-btn">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
